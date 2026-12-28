@@ -16,7 +16,7 @@
       const saved = (localStorage.getItem(STORAGE_KEY) || "").toLowerCase();
       if (saved === "en" || saved === "zh") return saved;
     } catch (_) {}
-    return "zh";
+    return "en";
   }
 
   const STRINGS = {

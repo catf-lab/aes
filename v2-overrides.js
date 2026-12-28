@@ -4,6 +4,25 @@
   const I18N = window.CATF_I18N;
   if (!I18N) return;
 
+  /* Default to English on first visit when no ?lang= or saved preference exists */
+  (function ensureDefaultEnglish() {
+    try {
+      const q = (new URLSearchParams(window.location.search).get("lang") || "").toLowerCase();
+      const saved = (localStorage.getItem("catf_aes_lang") || "").toLowerCase();
+      if (q !== "zh" && q !== "en" && saved !== "zh" && saved !== "en" && I18N.getLang() !== "en") {
+        const origHref = window.location.href;
+        I18N.setLang("en");
+        try {
+          if (window.location.href !== origHref) {
+            window.history.replaceState({}, "", origHref);
+          }
+        } catch (_) {}
+      }
+    } catch (_) {
+      if (I18N.getLang() !== "en") I18N.setLang("en");
+    }
+  })();
+
   const V2_STRINGS = {
     zh: {
       docTitleIndex: "CATF · AES 密码分析结果与文献对照",
