@@ -13,6 +13,47 @@
   isolation: isolate;
 }
 
+/* 1b. Hero plain-language highlight (Sample B: ultra-minimal left rule, no box fill) */
+.yy-highlight.minimal {
+  margin: 14px 0 11px;
+  padding: 2px 0 2px 13px;
+  max-width: 780px;
+  background: transparent;
+  border-left: 2px solid rgba(155, 226, 211, 0.74);
+  font-size: 13.8px;
+  line-height: 1.62;
+  color: rgba(250, 251, 249, 0.94);
+}
+
+.yy-highlight.minimal strong {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.yy-highlight-link {
+  display: inline-block;
+  margin-left: 4px;
+  color: #9be2d3;
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  border-bottom: 1px solid rgba(155, 226, 211, 0.45);
+}
+
+.yy-highlight-link:hover {
+  color: #ffffff;
+  border-bottom-color: #ffffff;
+}
+
+.yy-lead.compact {
+  margin: 0 0 14px;
+  font-size: 12.8px;
+  line-height: 1.55;
+  color: rgba(244, 245, 242, 0.68);
+}
+
 .controls-panel,
 .scope-fold,
 .legend-bar,

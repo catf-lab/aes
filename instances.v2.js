@@ -8,8 +8,8 @@ window.CATF_INSTANCES_V2 = {
     "modeEn": "Davies–Meyer (DM) Free-Start Collision",
     "modeZh": "Davies–Meyer (DM) 自由起始碰撞",
     "formula": "H(P, K) = AES-256(K, P) ⊕ P   [14r, last_mc = false]",
-    "noteEn": "1 full-round concrete collision verified against FIPS-197 and OpenSSL (also collides if last_mc = true since ΔS₁₃ = 0).",
-    "noteZh": "1 组全轮实算碰撞实例，已通过零导入 FIPS-197 与 OpenSSL 独立复验（因 ΔS₁₃ = 0，对末轮含 MixColumns 变体亦同时成立）。",
+    "noteEn": "To our knowledge, the first verified concrete full-round (14/14-round) classical free-start collision for AES-256-DM—independently verified against FIPS-197 and OpenSSL (also collides if last_mc = true since ΔS₁₃ = 0).",
+    "noteZh": "据我们所知，这是标准 AES-256-DM 首个经过验证的全轮（14/14 轮）经典实算自由起始碰撞实例，已通过零导入 FIPS-197 与 OpenSSL 独立复验（因 ΔS₁₃ = 0，对末轮含 MixColumns 变体亦同时成立）。",
     "witnesses": [
       {
         "id": "C1-W1",

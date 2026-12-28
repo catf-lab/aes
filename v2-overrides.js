@@ -30,8 +30,10 @@
       brandSubIndex: "对称密码分析基准",
       brandSubDetail: "对称密码分析基准 · AES 详情页",
       pageTitle: "AES 密码分析结果与文献对照",
+      heroHighlightHtml: () =>
+        `据我们所知，我们给出了标准 AES-256-DM <strong>首个经过验证的全轮经典实算自由起始碰撞</strong>（针对特定哈希模式，标准 AES 加密安全性不受影响）。 <a class="yy-highlight-link" href="${I18N.withLangHref("detail.html?id=C1")}">查看 C1 实例 →</a>`,
       heroLead:
-        "面向标准 AES（FIPS-197）与 NIST SP 800-38D AES-GCM 的系统化密码分析基准。所有经典时间复杂度均按完整 AES 加密次数计（不按活跃 S-box 比例折算），每条结果均附逐轮 4×4 状态演化图与复杂度分解。",
+        "面向标准 AES（FIPS-197）与 NIST SP 800-38D AES-GCM 的系统化基准：所有经典时间复杂度均按完整 AES 加密次数计（不按活跃 S-box 比例折算）。",
       heroSpecs: [
         "标准 FIPS-197",
         "完整 AES 加密计量",
@@ -110,8 +112,10 @@
       brandSubIndex: "Symmetric Cryptanalysis Benchmark",
       brandSubDetail: "Symmetric Cryptanalysis Benchmark · AES Details",
       pageTitle: "Cryptanalysis of Reduced- and Full-Round AES",
+      heroHighlightHtml: () =>
+        `To our knowledge, we provide the <strong>first verified concrete full-round classical free-start collision for AES-256-DM</strong> (a specific hash-mode result; standard AES encryption remains unbroken). <a class="yy-highlight-link" href="${I18N.withLangHref("detail.html?id=C1")}">Inspect C1 witness →</a>`,
       heroLead:
-        "A structured cryptanalysis benchmark for Standard AES (FIPS-197) and NIST SP 800-38D AES-GCM. All classical time complexities are measured in full AES encryptions without partial-round or active S-box discounting, paired with round-by-round 4×4 state diagrams and complexity breakdowns.",
+        "Benchmark for Standard AES (FIPS-197) and NIST SP 800-38D AES-GCM: all classical time complexities are counted in full AES encryptions without active S-box discounting.",
       heroSpecs: [
         "Standard FIPS-197",
         "Full AES Encryptions",
@@ -568,6 +572,11 @@
     if (!contentRoot) return;
     if (indexObs) indexObs.disconnect();
     try {
+      const hl = document.getElementById("heroHighlight");
+      const hlFn = I18N.t("heroHighlightHtml");
+      if (hl && typeof hlFn === "function") {
+        hl.innerHTML = hlFn();
+      }
       stripPlanBoxes(contentRoot);
 
       const counterEl = document.getElementById("v2FilterCount");
