@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CATF · AES 密码分析结果与文献对照</title>
+  <link rel="stylesheet" href="styles.css?v=20261228n" />
+  <link rel="stylesheet" href="v2-overrides.css?v=20261228n" />
+</head>
+<body>
+  <section class="yy-masthead">
+    <img class="yy-mh-bg" src="assets/masthead_dark_splash.jpg" alt="" />
+    <div class="yy-mh-veil"></div>
+
+    <header class="yy-topbar">
+      <div class="yy-brand">
+        <span class="yy-brand-name">CATF</span>
+        <span id="brandSeal"><svg class="cinnabar-seal-svg" width="19" height="19" viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="2" width="24" height="24" rx="2" fill="#B82E25" opacity="0.94"/><rect x="3.8" y="3.8" width="20.4" height="20.4" rx="1" fill="none" stroke="rgba(255,255,255,0.34)" stroke-width="0.7" stroke-dasharray="11 1.5 7 1.5"/><text x="14" y="19" text-anchor="middle" font-size="13.5" font-family="Songti SC, STSong, Georgia, serif" font-weight="700" fill="#FAF9F6">析</text></svg></span>
+        <span class="yy-brand-sep">/</span>
+        <span class="yy-brand-sub" id="brandSub">对称密码分析基准</span>
+      </div>
+      <div class="yy-nav-right">
+        <span class="yy-meta-tag">AES</span>
+        <span class="yy-meta-tag" id="cutoffPill">文献截止：2026-12-27</span>
+        <div class="yy-lang" role="group" aria-label="Language">
+          <button class="lang-btn active" data-lang="zh">中文</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="yy-hero-body">
+      <div class="yy-hero-left">
+        <div class="yy-eyebrow" id="heroEyebrow">CATF · AES-128 / AES-192 / AES-256</div>
+        <h1 class="yy-h1" id="pageTitle">AES 密码分析结果与文献对照</h1>
+        <p class="yy-lead" id="heroLead">面向标准 AES（FIPS-197）与 NIST SP 800-38D AES-GCM 的系统化密码分析基准。所有经典时间复杂度均按完整 AES 加密次数计（不按活跃 S-box 比例折算），每条结果均附逐轮 4×4 状态演化图与复杂度分解。</p>
+        <div class="yy-specs-inline" id="heroSpecs"><span class="yy-spec-chip">标准 FIPS-197</span><span class="yy-spec-chip">完整 AES 加密计量</span><span class="yy-spec-chip">文献截止：2026-12-27</span></div>
+      </div>
+    </div>
+
+    <div class="yy-mist-bridge"></div>
+  </section>
+
+  <div class="yy-body-shell">
+    <div class="yy-body-backdrop">
+      <img src="assets/backdrop_xuan_splash.jpg" alt="" />
+    </div>
+
+    <main class="container yy-main">
+      <section class="controls-panel">
+        <div class="section-tabs" id="sectionTabs"></div>
+        <div class="filter-bar">
+          <div class="filter-group">
+            <span class="filter-label" id="keySizeLabel">密钥长度</span>
+            <div class="seg-group" role="group" aria-label="Filter by AES key size">
+              <button class="seg-btn active" data-aes-size="ALL" id="btnAllAes">ALL</button>
+              <button class="seg-btn" data-aes-size="AES-128">AES-128</button>
+              <button class="seg-btn" data-aes-size="AES-192">AES-192</button>
+              <button class="seg-btn" data-aes-size="AES-256">AES-256</button>
+            </div>
+            <label class="toggle-chip">
+              <input type="checkbox" id="liveOnlyToggle" />
+              <span id="liveOnlyLabel">仅看实算验证</span>
+            </label>
+            <label class="toggle-chip">
+              <input type="checkbox" id="showLadderToggle" />
+              <span id="showLadderLabel">展开低轮结果</span>
+            </label>
+          </div>
+          <input
+            type="search"
+            id="searchInput"
+            class="search-input"
+            placeholder="检索编号、轮数、文献或方法…"
+            aria-label="Search entries"
+          />
+        </div>
+      </section>
+
+      <details class="scope-fold" id="scopeFold">
+        <summary>
+          <span class="scope-fold-bar">
+            <span class="scope-fold-lead" id="scopeFoldLead">本页分为 5 个版块，默认每个目标仅展示最高轮数前沿；点击任意行可展开查看技术方法，点击右侧按钮进入详情页。</span>
+            <span class="scope-fold-toggle" id="scopeFoldToggle">展开复杂度与模型口径 ▾</span>
+          </span>
+        </summary>
+        <div class="scope-fold-body">
+          <p class="scope-note" id="scopeNote"></p>
+          <div class="scope-grid">
+            <div class="scope-item" id="scopeItem1"></div>
+            <div class="scope-item" id="scopeItem2"></div>
+            <div class="scope-item" id="scopeItem3"></div>
+          </div>
+        </div>
+      </details>
+
+      <div class="legend-bar" aria-label="Color Legend">
+        <span class="legend-title" id="legendTitle">颜色标注：</span>
+        <span class="legend-item"><span class="legend-dot live"></span><span id="legendLive"><strong>绿色</strong> — 实算验证</span></span>
+        <span class="legend-item"><span class="legend-dot theory"></span><span id="legendTheory"><strong>蓝色</strong> — 理论分析</span></span>
+        <span class="legend-item"><span class="legend-dot cinnabar"></span><span id="legendCinnabar"><strong>红色</strong> — 轮数推进</span></span>
+        <span class="legend-item"><span class="legend-dot neutral"></span><span id="legendNeutral"><strong>灰色</strong> — 追平此前结果</span></span>
+        <span class="v2-filter-count" id="v2FilterCount"></span>
+      </div>
+
+      <div id="contentRoot"></div>
+
+      <div id="colophonRoot"></div>
+
+      <footer class="footer-note">
+        <span id="footerLeft">CATF · AES 密码分析基准 · 更多配套材料将于后续逐步添加。</span>
+        <span id="footerRight"></span>
+      </footer>
+    </main>
+  </div>
+
+  <script src="data.v2.js?v=20261228n"></script>
+  <script src="data.en.v2.js?v=20261228n"></script>
+  <script src="trails.v2.js?v=20261228n"></script>
+  <script src="trails.en.v2.js?v=20261228n"></script>
+  <script src="i18n.js?v=20261228n"></script>
+  <script src="v2-overrides.js?v=20261228n"></script>
+  <script src="app.js?v=20261228n"></script>
+</body>
+</html>

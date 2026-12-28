@@ -1,0 +1,350 @@
+/* =============================================================================
+   CATF AES Benchmark — v2 Overrides (loaded only by index.html & detail.html)
+   1. Eliminate ALL GPU backdrop-filter compositor traps on foreground cards
+   2. Fix Safari/WebKit .lang-btn active state & appearance normalization
+   3. Fix <details><summary> flex layout & desktop single-row alignment
+   4. Balanced 5-column widths & flush 18px right-edge alignment for "Details →" / "分析详情 →"
+   5. Clean Acknowledgment-only woodblock colophon (no contributors, no designer seal)
+   6. Concrete Instance viewer card, 2-column method/scope panel & Option B note
+   ============================================================================= */
+
+/* 1. Compositor hygiene: clean stacking + zero backdrop-filter on content sheets */
+.yy-body-shell {
+  isolation: isolate;
+}
+
+.controls-panel,
+.scope-fold,
+.legend-bar,
+.subtable-card,
+.yy-colophon,
+.detail-hero,
+.detail-card {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* 2. Safari/WebKit button & language toggle reliability */
+.lang-btn,
+.tab-btn,
+.seg-btn,
+.ladder-inline-btn,
+.v2-wit-tab {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.lang-btn {
+  transition: none;
+}
+
+.lang-btn.active {
+  background-color: var(--cinnabar);
+  color: #ffffff;
+}
+
+/* 3. Legend diamond without transform layer promotion + flush-right filter counter */
+.legend-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 0;
+  transform: none;
+  clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+}
+
+.v2-filter-count {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 11.4px;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+/* 4. Fix Safari/WebKit <details><summary> layout (never display:flex directly on <summary>) */
+.scope-fold summary {
+  display: block;
+  list-style: none;
+  list-style-type: none;
+}
+
+.scope-fold summary::marker,
+.scope-fold summary::-webkit-details-marker {
+  display: none;
+  content: "";
+}
+
+.scope-fold-bar {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: nowrap;
+}
+
+.scope-fold-lead {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.scope-fold-toggle {
+  flex-shrink: 0;
+}
+
+@media (max-width: 860px) {
+  .scope-fold-bar {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .v2-filter-count {
+    margin-left: 0;
+    width: 100%;
+  }
+}
+
+/* 5. Action column spacing & flush 18px right-edge alignment (Details → / 分析详情 →) */
+table.bench-table {
+  min-width: 1060px;
+}
+
+.col-target { width: 25%; }
+.col-prior  { width: 24.5%; }
+.col-ours   { width: 22.5%; }
+.col-delta  { width: 16%; }
+.col-verify { width: 12%; }
+
+table.bench-table thead th.col-verify {
+  text-align: right;
+  padding-right: 18px;
+}
+
+table.bench-table tbody td:last-child {
+  padding-right: 18px;
+  padding-left: 12px;
+}
+
+.verify-cell {
+  align-items: flex-end;
+}
+
+.detail-link-btn {
+  padding: 5.5px 12px;
+}
+
+.search-input {
+  width: 268px;
+}
+
+/* 6. Latin-first serif fallback so superscripts (e.g., 2⁴⁸) & numerals avoid CJK em-box spacing */
+:root {
+  --font-serif: "Iowan Old Style", "New York", "Palatino Linotype", Georgia, "Songti SC", "STSong", serif;
+}
+
+/* 7. Single-block Acknowledgment-Only Colophon */
+.yy-colophon.ack-only {
+  padding: 18px 24px;
+  display: block;
+}
+
+.yy-colophon.ack-only .yy-col-cap {
+  margin-bottom: 6px;
+}
+
+.yy-colophon.ack-only .yy-col-txt {
+  font-size: 13.8px;
+  line-height: 1.68;
+}
+
+.yy-col-link {
+  color: var(--indigo);
+  text-decoration: underline;
+  text-underline-offset: 2.5px;
+  text-decoration-color: rgba(33, 83, 152, 0.36);
+  font-weight: 500;
+}
+
+.yy-col-link:hover {
+  color: var(--cinnabar);
+  text-decoration-color: var(--cinnabar);
+}
+
+#footerRight:empty {
+  display: none;
+}
+
+/* 8. Remove Hero artifact chip strip & .plan-box; clean 2-col method/scope + quiet note */
+.detail-meta-strip {
+  display: none !important;
+}
+
+.detail-panel {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.detail-panel .detail-box:has(.plan-box) {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .detail-panel {
+    grid-template-columns: 1fr;
+  }
+}
+
+.v2-more-materials-note {
+  margin: 12px 0 0;
+  padding-top: 9px;
+  border-top: 1px dotted var(--border-strong);
+  font-size: 12.2px;
+  color: var(--ink-muted);
+  line-height: 1.5;
+}
+
+/* 9. Concrete Instance(s) Card (detail.html, 18 self-verifying entries) */
+.v2-instance-card {
+  border-top-color: var(--malachite);
+}
+
+.v2-formula-bar {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 8px 12px;
+  margin-bottom: 12px;
+  background: var(--sheet-sub);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+.v2-formula-tag {
+  font-family: var(--font-mono);
+  font-size: 10.8px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  flex-shrink: 0;
+}
+
+.v2-formula-code {
+  background: transparent;
+  padding: 0;
+  font-size: 12.2px;
+  color: var(--ink);
+  word-break: break-word;
+}
+
+.v2-wit-tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.v2-wit-tab {
+  border: 1px solid var(--border-strong);
+  background: var(--sheet-solid);
+  color: var(--ink-secondary);
+  font-family: var(--font-mono);
+  font-size: 11.6px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.v2-wit-tab:hover {
+  border-color: var(--malachite-border);
+  color: var(--malachite);
+}
+
+.v2-wit-tab.active {
+  background: var(--malachite);
+  border-color: var(--malachite);
+  color: #ffffff;
+}
+
+.v2-hex-table-wrap {
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow-x: auto;
+  background: var(--sheet-solid);
+}
+
+.v2-hex-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.4px;
+}
+
+.v2-hex-table tr {
+  border-bottom: 1px solid var(--border);
+}
+
+.v2-hex-table tr:last-child {
+  border-bottom: none;
+}
+
+.v2-hex-table th {
+  width: 245px;
+  min-width: 170px;
+  padding: 8px 12px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 11.8px;
+  color: var(--ink-secondary);
+  background: var(--sheet-sub);
+  border-right: 1px solid var(--border);
+  vertical-align: top;
+  white-space: nowrap;
+}
+
+.v2-hex-table td.v2-hex-val {
+  padding: 8px 12px;
+  vertical-align: top;
+}
+
+.v2-hex-table td.v2-hex-val code {
+  display: block;
+  background: transparent;
+  padding: 0;
+  font-family: var(--font-mono);
+  font-size: 12.1px;
+  line-height: 1.5;
+  color: var(--ink);
+  word-break: break-all;
+  user-select: all;
+  -webkit-user-select: all;
+}
+
+.v2-hex-empty {
+  font-family: var(--font-mono);
+  font-size: 11.8px;
+  color: var(--ink-muted);
+  font-style: italic;
+}
+
+.v2-hex-table tr.v2-hex-accent th {
+  background: var(--malachite-soft);
+  color: var(--malachite);
+}
+
+.v2-hex-table tr.v2-hex-accent td.v2-hex-val {
+  background: rgba(19, 116, 98, 0.045);
+}
+
+.v2-hex-table tr.v2-hex-accent td.v2-hex-val code {
+  color: var(--malachite);
+  font-weight: 600;
+}
+
+@media (max-width: 720px) {
+  .v2-hex-table th {
+    width: auto;
+    min-width: 120px;
+    white-space: normal;
+  }
+}
