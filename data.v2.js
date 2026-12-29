@@ -692,85 +692,16 @@ window.CATF_AES_DATA = {
       "id": "gcm",
       "navLabel": "2. AES-GCM",
       "title": "2. AES-GCM 密钥承诺（NIST SP 800-38D · 128-bit 零填充修复）",
-      "description": "严格区分允许不同 Nonce 的 CMT-1/3/4 模型（N1 ≠ N2）与要求相同 Nonce 的更强 FROB + CMT 模型（N1 = N2）。",
+      "description": "严格收录标准 NIST SP 800-38D 128-bit 零填充修复下 FROB（N₁ = N₂）口径的密钥承诺结果（对应显式 nonce N ‖ C ‖ T，通用界 2⁶⁴）。",
       "isAppendix": false,
       "subtables": [
         {
-          "id": "gcm-cmt",
-          "title": "2.1 CMT-1/3/4 模型（允许不同 Nonce：N1 ≠ N2）",
-          "note": "寻找不同密钥与不同 Nonce 下的双块密文与认证标签碰撞（不满足同 Nonce 的 FROB 条件）。",
+          "id": "gcm-frob",
+          "title": "2.1 FROB（N₁ = N₂）密钥承诺",
+          "note": "在严格相同 Nonce（N₁ = N₂）条件下同时攻破 FROB 与 CMT-1/3/4 密钥承诺安全性。",
           "rows": [
             {
               "code": "G1",
-              "key": "AES128_7R_GCM_CMT",
-              "aesSize": "AES-128",
-              "target": "AES-128-GCM · 7/10 轮",
-              "setting": "128-bit 零填充修复 CMT-1/3/4（N1 ≠ N2）",
-              "badges": [
-                {
-                  "text": "实算验证",
-                  "type": "live"
-                },
-                {
-                  "text": "不同 Nonce (N1 ≠ N2)",
-                  "type": ""
-                }
-              ],
-              "priorRef": "7/10 轮：暂无已知结果",
-              "priorMetrics": "",
-              "priorNote": "",
-              "oursMetrics": "T = 2^50.82，M < 4 KiB",
-              "oursNote": "单卡 A100 累计 1,581.65T 对（1.405×2^50）命中双块 GHASH 完整实例",
-              "deltaMain": "+4 轮推进（3 → 7 轮）",
-              "deltaSub": "较 G2（6 轮）再推 +1 轮，栈内存 < 4 KiB",
-              "isLive": true,
-              "isLadder": false,
-              "method": "在自由 Nonce 条件下前置双零状态差分并合并第 4 轮密钥编排关系，使末轮输出满足确定性零字节约束，配合三阶段 CUDA 栈式深度优先搜索完成双块 GHASH 碰撞。",
-              "assumptions": "NIST SP 800-38D 7/10 轮 AES-128-GCM（采用 128-bit 零填充修复，Albertini 等人，USENIX Security 2022），严格限定 CMT-1/3/4 模型（允许 N1 ≠ N2，非 FROB）。",
-              "verifyPlan": [],
-              "deltaTone": "live",
-              "priorSubNote": "前序最高（3/10 轮）：Qin et al., JoC 2026 (ePrint 2024/1751)（经典 T = 2^36）"
-            },
-            {
-              "code": "G2",
-              "key": "AES128_6R_GCM_CMT_LIVE",
-              "aesSize": "AES-128",
-              "target": "AES-128-GCM · 6/10 轮",
-              "setting": "128-bit 零填充修复 CMT-1/3/4（N1 ≠ N2）",
-              "badges": [
-                {
-                  "text": "实算验证",
-                  "type": "live"
-                },
-                {
-                  "text": "不同 Nonce (N1 ≠ N2)",
-                  "type": ""
-                }
-              ],
-              "priorRef": "6/10 轮：暂无已知结果",
-              "priorMetrics": "",
-              "priorNote": "",
-              "oursMetrics": "T = 2^37.85，M = 64 MiB/核",
-              "oursNote": "48 核纯 CPU 约 587 s 命中完整双块实例",
-              "deltaMain": "+3 轮推进（3 → 6 轮）",
-              "deltaSub": "已通过标准 OpenSSL 独立复验",
-              "isLive": true,
-              "isLadder": true,
-              "method": "联合线性化 Nonce 与密钥差分，结合第 4 轮密钥编排关系合并与有序查表中间相遇搜索完成 6 轮双块密文与认证标签碰撞。",
-              "assumptions": "NIST SP 800-38D 6/10 轮 AES-128-GCM（128-bit 零填充修复），严格限定 CMT-1/3/4 模型（N1 ≠ N2）。",
-              "verifyPlan": [],
-              "deltaTone": "live",
-              "priorSubNote": "前序最高（3/10 轮）：Qin et al., JoC 2026 (ePrint 2024/1751)（经典 T = 2^36）"
-            }
-          ]
-        },
-        {
-          "id": "gcm-frob",
-          "title": "2.2 FROB + CMT 强模型（相同 Nonce：N1 = N2）",
-          "note": "在严格相同 Nonce（N1 = N2）条件下同时攻破 FROB 与 CMT-1/3/4 密钥承诺安全性。",
-          "rows": [
-            {
-              "code": "G3",
               "key": "AES256_11R_GCM_FROB",
               "aesSize": "AES-256",
               "target": "AES-256-GCM · 11/14 轮",
@@ -781,7 +712,7 @@ window.CATF_AES_DATA = {
                   "type": "theory"
                 },
                 {
-                  "text": "同 Nonce (N1 = N2)",
+                  "text": "FROB (N1 = N2)",
                   "type": "slate"
                 }
               ],
@@ -801,7 +732,7 @@ window.CATF_AES_DATA = {
               "priorSubNote": "前序最高（6/14 轮）：Qin et al., JoC 2026 (ePrint 2024/1751)（经典 2^21；量子 8/14 轮 2^50.2，需 2^44 qRAM）"
             },
             {
-              "code": "G4",
+              "code": "G2",
               "key": "AES256_7R_GCM_FROB_LIVE",
               "aesSize": "AES-256",
               "target": "AES-256-GCM · 7/14 轮",
@@ -812,7 +743,7 @@ window.CATF_AES_DATA = {
                   "type": "live"
                 },
                 {
-                  "text": "同 Nonce (N1 = N2)",
+                  "text": "FROB (N1 = N2)",
                   "type": "slate"
                 }
               ],
@@ -832,7 +763,7 @@ window.CATF_AES_DATA = {
               "priorSubNote": "前序最高（6/14 轮）：Qin et al., JoC 2026 (ePrint 2024/1751)（经典 2^21；7 轮量子 2^36.7 + 2^60 qRAM）"
             },
             {
-              "code": "G5",
+              "code": "G3",
               "key": "AES192_7R_GCM_FROB_LIVE",
               "aesSize": "AES-192",
               "target": "AES-192-GCM · 7/12 轮",
@@ -843,7 +774,7 @@ window.CATF_AES_DATA = {
                   "type": "live"
                 },
                 {
-                  "text": "同 Nonce (N1 = N2)",
+                  "text": "FROB (N1 = N2)",
                   "type": "slate"
                 }
               ],
@@ -863,7 +794,7 @@ window.CATF_AES_DATA = {
               "priorSubNote": "前序最高（5/12 轮）：Qin et al., JoC 2026 (ePrint 2024/1751)（经典 2^21；量子 6/12 轮 2^38.7，需 2^44 qRAM）"
             },
             {
-              "code": "G6",
+              "code": "G4",
               "key": "AES128_6R_GCM_FROB",
               "aesSize": "AES-128",
               "target": "AES-128-GCM · 6/10 轮",
@@ -874,7 +805,7 @@ window.CATF_AES_DATA = {
                   "type": "theory"
                 },
                 {
-                  "text": "同 Nonce (N1 = N2)",
+                  "text": "FROB (N1 = N2)",
                   "type": "slate"
                 }
               ],
@@ -894,7 +825,7 @@ window.CATF_AES_DATA = {
               "priorSubNote": "前序最高（3/10 轮）：Qin et al., JoC 2026 (ePrint 2024/1751)（经典 T = 2^36）"
             },
             {
-              "code": "G7",
+              "code": "G5",
               "key": "AES128_5R_GCM_FROB_LIVE",
               "aesSize": "AES-128",
               "target": "AES-128-GCM · 5/10 轮",
@@ -905,7 +836,7 @@ window.CATF_AES_DATA = {
                   "type": "live"
                 },
                 {
-                  "text": "同 Nonce (N1 = N2)",
+                  "text": "FROB (N1 = N2)",
                   "type": "slate"
                 }
               ],
@@ -1649,7 +1580,7 @@ window.CATF_AES_DATA = {
         {
           "id": "q-0qram",
           "title": "5.1 无 qRAM（0-qRAM）量子碰撞与 AES-GCM 密钥承诺",
-          "note": "仅需 O(1) 常数空间量子电路，不依赖 qRAM 假设；其中 Q2–Q4 同时满足零 qRAM 与 O(1) 经典/量子总空间（相对 2⁶⁴ 常数空间 / 经典生日界，区别于需 2²⁵·⁶ 经典存储的 CNS 界 2⁵¹·²）。",
+          "note": "仅需 O(1) 常数空间量子电路，不依赖 qRAM 假设；其中 Q2–Q3 同时满足零 qRAM 与 O(1) 经典/量子总空间（相对 2⁶⁴ 常数空间 / 经典生日界，区别于需 2²⁵·⁶ 经典存储的 CNS 界 2⁵¹·²）。",
           "rows": [
             {
               "code": "Q1",
@@ -1683,37 +1614,6 @@ window.CATF_AES_DATA = {
             },
             {
               "code": "Q2",
-              "key": "AES256_14R_GCM_CMT_Q0",
-              "aesSize": "AES-256",
-              "target": "AES-256-GCM · 14/14 轮（全轮）",
-              "setting": "128-bit 零填充修复 CMT-1/3/4（0-qRAM，N1 ≠ N2）",
-              "badges": [
-                {
-                  "text": "无 qRAM (0-qRAM)",
-                  "type": "quantum"
-                },
-                {
-                  "text": "不同 Nonce (N1 ≠ N2)",
-                  "type": ""
-                }
-              ],
-              "priorRef": "14/14 轮：暂无已知结果",
-              "priorMetrics": "",
-              "priorNote": "",
-              "oursMetrics": "T_Q = 2^58.18，无 qRAM / O(1) 空间",
-              "oursNote": "全轮标准 AES-256-GCM，无 qRAM",
-              "deltaMain": "推进至全轮 14/14 轮（+6 轮，无需 qRAM）",
-              "deltaSub": "O(1) 常数空间量子电路",
-              "isLive": false,
-              "isLadder": false,
-              "method": "无 qRAM（0-qRAM）量子 Rebound 攻击：前置 2 轮自由 Nonce 零状态差分，并以零冲突可逆入站电路替代 qRAM 查表，在常数空间内完成全轮量子振幅放大。",
-              "assumptions": "NIST SP 800-38D 全 14 轮 AES-256-GCM（128-bit 零填充修复），CMT-1/3/4 模型（N1 ≠ N2），无 qRAM（0-qRAM），且同时满足 O(1) 经典与量子总空间（相对 2^64 常数空间 / 经典生日界，区别于需 2^25.6 经典存储的 CNS 界 2^51.2）。",
-              "verifyPlan": [],
-              "deltaTone": "theory",
-              "priorSubNote": "前序最高（8/14 轮）：Qin et al., JoC 2026 (ePrint 2024/1751)（T_Q = 2^50.2，需 2^44 qRAM）"
-            },
-            {
-              "code": "Q3",
               "key": "AES256_12R_GCM_FROB_Q0",
               "aesSize": "AES-256",
               "target": "AES-256-GCM · 12/14 轮",
@@ -1724,7 +1624,7 @@ window.CATF_AES_DATA = {
                   "type": "quantum"
                 },
                 {
-                  "text": "同 Nonce (N1 = N2)",
+                  "text": "FROB (N1 = N2)",
                   "type": "slate"
                 }
               ],
@@ -1744,7 +1644,7 @@ window.CATF_AES_DATA = {
               "priorSubNote": "前序最高（8/14 轮）：Qin et al., JoC 2026 (ePrint 2024/1751)（T_Q = 2^50.2，需 2^44 qRAM）"
             },
             {
-              "code": "Q4",
+              "code": "Q3",
               "key": "AES256_9R_1BLK_Q0",
               "aesSize": "AES-256",
               "target": "AES-256 · 9/14 轮（1-Block）",
@@ -1775,7 +1675,7 @@ window.CATF_AES_DATA = {
               "priorSubNote": "前序最高（8/14 轮）：Qin et al., JoC 2026 (ePrint 2024/1751)（T_Q = 2^50.2，需 2^44 qRAM）"
             },
             {
-              "code": "Q5",
+              "code": "Q4",
               "key": "AES192_8R_3BLK_Q0",
               "aesSize": "AES-192",
               "target": "AES-192 · 8/12 轮（3-Block）",
@@ -1806,7 +1706,7 @@ window.CATF_AES_DATA = {
               "priorSubNote": "前序最高（7/12 轮）：Tang et al., CRYPTO 2026 (ePrint 2026/1050)（3-Block）；Qin et al., JoC 2026（6/12 轮 1-Block，2^38.7）"
             },
             {
-              "code": "Q6",
+              "code": "Q5",
               "key": "AES128_5R_2BLK_Q0",
               "aesSize": "AES-128",
               "target": "AES-128 · 5/10 轮（2-Block）",

@@ -242,7 +242,32 @@ table.bench-table tbody td:last-child {
   line-height: 1.5;
 }
 
-/* 9. Concrete Instance(s) Card (detail.html, 18 self-verifying entries) */
+/* 8b. Integrated Academic Table Footnote Bar (Position 1: inside .subtable-card) */
+.v2-table-footnote {
+  padding: 12px 18px 13px;
+  background: var(--sheet-sub);
+  border-top: 1px solid var(--border);
+  font-size: 12.2px;
+  line-height: 1.62;
+  color: var(--ink-secondary);
+}
+
+.v2-table-footnote strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.v2-table-footnote i {
+  font-style: italic;
+}
+
+.v2-table-footnote sub,
+.v2-table-footnote sup {
+  font-size: 0.74em;
+  line-height: 0;
+}
+
+/* 9. Concrete Instance(s) Card (detail.html, 16 self-verifying entries) */
 .v2-instance-card {
   border-top-color: var(--malachite);
 }

@@ -101,6 +101,10 @@
       instBtnCopyJson: "复制 JSON",
       instBtnCopyAll: "复制全部 JSON",
       instBtnCopied: "已复制",
+      gcmFootnoteHtml:
+        "<strong>注：</strong>本表仅收录 <strong>FROB（<i>N</i><sub>1</sub> = <i>N</i><sub>2</sub>）</strong>口径下的密钥承诺结果（对应显式 nonce <i>N</i> &#x2016; <i>C</i> &#x2016; <i>T</i>，通用界 2<sup>64</sup>）。此前非显式 nonce（<i>N</i><sub>1</sub> &ne; <i>N</i><sub>2</sub>）口径下的条目已下架，因该口径下 128-bit 零填充存在与轮数无关的 ~2<sup>33</sup> 通用逆向攻击。",
+      quantumGcmFootnoteHtml:
+        "<strong>注：</strong>本表中 AES-GCM 条目仅收录 <strong>FROB（<i>N</i><sub>1</sub> = <i>N</i><sub>2</sub>）</strong>口径；此前非显式 nonce（<i>N</i><sub>1</sub> &ne; <i>N</i><sub>2</sub>）口径下的条目已下架（详见第 2 版块表注）。",
       filterCount: (shown, hidden) =>
         hidden > 0
           ? `当前显示 ${shown} 条（另有 ${hidden} 条低轮结果折叠）`
@@ -183,6 +187,10 @@
       instBtnCopyJson: "Copy JSON",
       instBtnCopyAll: "Copy All JSON",
       instBtnCopied: "Copied",
+      gcmFootnoteHtml:
+        "<strong>Note:</strong> This table strictly tracks <strong>FROB (<i>N</i><sub>1</sub> = <i>N</i><sub>2</sub>)</strong> key-commitment (explicit-nonce <i>N</i> &#x2016; <i>C</i> &#x2016; <i>T</i>, 2<sup>64</sup> generic bound). Earlier reduced-round entries under the relaxed nonce-external <i>N</i><sub>1</sub> &ne; <i>N</i><sub>2</sub> setting were retired, as plain 128-bit zero-prefix padding admits a round-independent ~2<sup>33</sup> <i>E</i><sub><i>K</i></sub><sup>&minus;1</sup> inversion attack when <i>N</i><sub>1</sub> &ne; <i>N</i><sub>2</sub>.",
+      quantumGcmFootnoteHtml:
+        "<strong>Note:</strong> AES-GCM entries strictly follow the <strong>FROB (<i>N</i><sub>1</sub> = <i>N</i><sub>2</sub>)</strong> model; earlier relaxed <i>N</i><sub>1</sub> &ne; <i>N</i><sub>2</sub> entries were retired (see Section 2 note).",
       filterCount: (shown, hidden) =>
         hidden > 0
           ? `Showing ${shown} (${hidden} lower-round hidden)`
@@ -538,7 +546,7 @@
       // 2. Replace bottom .plan-box with crisp 2-col + concise Option B note
       stripPlanBoxes(root);
 
-      // 3. Inject Concrete Instance card right after .detail-hero for the 18 verified entries
+      // 3. Inject Concrete Instance card right after .detail-hero for the 16 verified entries
       const existingCard = root.querySelector("#concreteInstanceCard");
       if (existingCard) existingCard.remove();
       const hero = root.querySelector(".detail-hero");
@@ -563,8 +571,31 @@
     }
   }
 
+  function injectTableFootnotes(contentRoot) {
+    if (!contentRoot) return;
+    const attach = (card, html) => {
+      if (!card || !html) return;
+      let el = card.querySelector(".v2-table-footnote");
+      if (!el) {
+        el = document.createElement("div");
+        el.className = "v2-table-footnote";
+        card.appendChild(el);
+      }
+      el.innerHTML = html;
+    };
+    const gcmCard = contentRoot.querySelector("#sec-gcm .subtable-card");
+    if (gcmCard) attach(gcmCard, I18N.t("gcmFootnoteHtml"));
+
+    contentRoot.querySelectorAll("#sec-quantum .subtable-card").forEach((card) => {
+      const title = card.querySelector(".subtable-title")?.textContent || "";
+      if (title.trim().startsWith("5.1")) {
+        attach(card, I18N.t("quantumGcmFootnoteHtml"));
+      }
+    });
+  }
+
   /* =========================================================================
-     Index Page Enhancer: Strip Plan Box + Live Filter Counter
+     Index Page Enhancer: Strip Plan Box + Table Footnotes + Live Filter Counter
      ========================================================================= */
   let indexObs = null;
   function enhanceIndexContent() {
@@ -578,6 +609,7 @@
         hl.innerHTML = hlFn();
       }
       stripPlanBoxes(contentRoot);
+      injectTableFootnotes(contentRoot);
 
       const counterEl = document.getElementById("v2FilterCount");
       if (counterEl) {

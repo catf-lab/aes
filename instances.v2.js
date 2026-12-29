@@ -1,5 +1,5 @@
 // Auto-generated & cryptographically verified against zero-import FIPS-197 + NIST SP 800-38D.
-// 18 self-verifying concrete-instance entries (39 verified hex witnesses total).
+// 16 self-verifying concrete-instance entries (37 verified hex witnesses total).
 window.CATF_INSTANCES_V2 = {
   "C1": {
     "code": "C1",
@@ -1969,190 +1969,8 @@ window.CATF_INSTANCES_V2 = {
       }
     ]
   },
-  "G1": {
-    "code": "G1",
-    "primitive": "AES-128-GCM",
-    "rounds": 7,
-    "modeEn": "128-bit Zero-Padding Fix CMT-1/3/4 (N1 ≠ N2)",
-    "modeZh": "128-bit 零填充修复 CMT-1/3/4（N1 ≠ N2）",
-    "formula": "GCM(K1, N1, AAD, P1) = GCM(K2, N2, AAD, P2) = (C, T)   [AES-128, 7r, 0^128 prefix]",
-    "noteEn": "1 concrete 7-round 2-block AES-128-GCM CMT-1/3/4 collision verified against FIPS-197 + NIST SP 800-38D.",
-    "noteZh": "1 组 7 轮双块 AES-128-GCM CMT-1/3/4 实算碰撞实例，已通过零导入 FIPS-197 + NIST SP 800-38D 复验。",
-    "witnesses": [
-      {
-        "id": "G1-W1",
-        "labelEn": "GCM Collision Instance",
-        "labelZh": "GCM 碰撞实例",
-        "fields": [
-          {
-            "key": "K1",
-            "labelEn": "Key K1 (128-bit)",
-            "labelZh": "密钥 K1 (128-bit)",
-            "hex": "8648eb0f79dad19c33c0170190098aba"
-          },
-          {
-            "key": "K2",
-            "labelEn": "Key K2 (128-bit)",
-            "labelZh": "密钥 K2 (128-bit)",
-            "hex": "4c422e0f3411149cea4d170190844fba"
-          },
-          {
-            "key": "N1",
-            "labelEn": "Nonce N1 (96-bit)",
-            "labelZh": "Nonce N1 (96-bit)",
-            "hex": "fe05aad1eea0ecabee61a884"
-          },
-          {
-            "key": "N2",
-            "labelEn": "Nonce N2 (96-bit)",
-            "labelZh": "Nonce N2 (96-bit)",
-            "hex": "945e2a33fe9e22aadb19de29"
-          },
-          {
-            "key": "AAD",
-            "labelEn": "AAD (empty)",
-            "labelZh": "AAD（空）",
-            "hex": "(empty)"
-          },
-          {
-            "key": "P1",
-            "labelEn": "Plaintext P1 (2 blocks, 0^128 prefix)",
-            "labelZh": "明文 P1（2 块，含 0^128 零填充前缀）",
-            "hex": "00000000000000000000000000000000570016c82b9cf23025afc7e5803f9fdf"
-          },
-          {
-            "key": "P2",
-            "labelEn": "Plaintext P2 (2 blocks, 0^128 prefix)",
-            "labelZh": "明文 P2（2 块，含 0^128 零填充前缀）",
-            "hex": "00000000000000000000000000000000e88ae57c4a33920f9407737526b30e3f"
-          },
-          {
-            "key": "CT",
-            "labelEn": "Shared Ciphertext C",
-            "labelZh": "共同密文 C",
-            "hex": "9e34897bb729e396aabb4c50cce0918ed5be4edc2b1b5ee7002b8528f4126d11",
-            "accent": true
-          },
-          {
-            "key": "TAG",
-            "labelEn": "Shared Auth Tag T (128-bit)",
-            "labelZh": "共同认证标签 TAG (128-bit)",
-            "hex": "eb03cca894c3d250ae9f7f69fb54675d",
-            "accent": true
-          }
-        ],
-        "raw": {
-          "code": "G1",
-          "id": "G1-W1",
-          "primitive": "AES-128-GCM",
-          "rounds": 7,
-          "last_mc": false,
-          "K1": "8648eb0f79dad19c33c0170190098aba",
-          "K2": "4c422e0f3411149cea4d170190844fba",
-          "N1": "fe05aad1eea0ecabee61a884",
-          "N2": "945e2a33fe9e22aadb19de29",
-          "AAD": "",
-          "P1": "00000000000000000000000000000000570016c82b9cf23025afc7e5803f9fdf",
-          "P2": "00000000000000000000000000000000e88ae57c4a33920f9407737526b30e3f",
-          "CT": "9e34897bb729e396aabb4c50cce0918ed5be4edc2b1b5ee7002b8528f4126d11",
-          "TAG": "eb03cca894c3d250ae9f7f69fb54675d"
-        }
-      }
-    ]
-  },
   "G2": {
     "code": "G2",
-    "primitive": "AES-128-GCM",
-    "rounds": 6,
-    "modeEn": "128-bit Zero-Padding Fix CMT-1/3/4 (N1 ≠ N2)",
-    "modeZh": "128-bit 零填充修复 CMT-1/3/4（N1 ≠ N2）",
-    "formula": "GCM(K1, N1, AAD, P1) = GCM(K2, N2, AAD, P2) = (C, T)   [AES-128, 6r, 0^128 prefix]",
-    "noteEn": "1 concrete 6-round 2-block AES-128-GCM CMT-1/3/4 collision verified against FIPS-197 + NIST SP 800-38D.",
-    "noteZh": "1 组 6 轮双块 AES-128-GCM CMT-1/3/4 实算碰撞实例，已通过零导入 FIPS-197 + NIST SP 800-38D 复验。",
-    "witnesses": [
-      {
-        "id": "G2-W1",
-        "labelEn": "GCM Collision Instance",
-        "labelZh": "GCM 碰撞实例",
-        "fields": [
-          {
-            "key": "K1",
-            "labelEn": "Key K1 (128-bit)",
-            "labelZh": "密钥 K1 (128-bit)",
-            "hex": "dbf8740a04e19b49fcd157e3b6d69aec"
-          },
-          {
-            "key": "K2",
-            "labelEn": "Key K2 (128-bit)",
-            "labelZh": "密钥 K2 (128-bit)",
-            "hex": "ddf8b10a7ef89b49fc9d57e3b6cf5fec"
-          },
-          {
-            "key": "N1",
-            "labelEn": "Nonce N1 (96-bit)",
-            "labelZh": "Nonce N1 (96-bit)",
-            "hex": "da34b283a7aa2a862bcebcc3"
-          },
-          {
-            "key": "N2",
-            "labelEn": "Nonce N2 (96-bit)",
-            "labelZh": "Nonce N2 (96-bit)",
-            "hex": "e934da8dd4342ad53b1683c3"
-          },
-          {
-            "key": "AAD",
-            "labelEn": "AAD (empty)",
-            "labelZh": "AAD（空）",
-            "hex": "(empty)"
-          },
-          {
-            "key": "P1",
-            "labelEn": "Plaintext P1 (2 blocks, 0^128 prefix)",
-            "labelZh": "明文 P1（2 块，含 0^128 零填充前缀）",
-            "hex": "00000000000000000000000000000000e458d874d50ef3d102f94a52f88d79e7"
-          },
-          {
-            "key": "P2",
-            "labelEn": "Plaintext P2 (2 blocks, 0^128 prefix)",
-            "labelZh": "明文 P2（2 块，含 0^128 零填充前缀）",
-            "hex": "000000000000000000000000000000000c081729ffae37b5fef4d980596a4aef"
-          },
-          {
-            "key": "CT",
-            "labelEn": "Shared Ciphertext C",
-            "labelZh": "共同密文 C",
-            "hex": "7cd93c3d533f54c374da0268efb9742864d0913f8c1b5f31ed093a952cd393a7",
-            "accent": true
-          },
-          {
-            "key": "TAG",
-            "labelEn": "Shared Auth Tag T (128-bit)",
-            "labelZh": "共同认证标签 TAG (128-bit)",
-            "hex": "9be32fdc469f8fc5391f7c70e7a29c67",
-            "accent": true
-          }
-        ],
-        "raw": {
-          "code": "G2",
-          "id": "G2-W1",
-          "primitive": "AES-128-GCM",
-          "rounds": 6,
-          "last_mc": false,
-          "K1": "dbf8740a04e19b49fcd157e3b6d69aec",
-          "K2": "ddf8b10a7ef89b49fc9d57e3b6cf5fec",
-          "N1": "da34b283a7aa2a862bcebcc3",
-          "N2": "e934da8dd4342ad53b1683c3",
-          "AAD": "",
-          "P1": "00000000000000000000000000000000e458d874d50ef3d102f94a52f88d79e7",
-          "P2": "000000000000000000000000000000000c081729ffae37b5fef4d980596a4aef",
-          "CT": "7cd93c3d533f54c374da0268efb9742864d0913f8c1b5f31ed093a952cd393a7",
-          "TAG": "9be32fdc469f8fc5391f7c70e7a29c67"
-        }
-      }
-    ]
-  },
-  "G4": {
-    "code": "G4",
     "primitive": "AES-256-GCM",
     "rounds": 7,
     "modeEn": "128-bit Zero-Padding Fix FROB + CMT (N1 = N2)",
@@ -2162,7 +1980,7 @@ window.CATF_INSTANCES_V2 = {
     "noteZh": "1 组 7 轮三块 AES-256-GCM 同 Nonce FROB + CMT 实算碰撞实例，已通过零导入 FIPS-197 + NIST SP 800-38D 复验。",
     "witnesses": [
       {
-        "id": "G4-W1",
+        "id": "G2-W1",
         "labelEn": "GCM Collision Instance",
         "labelZh": "GCM 碰撞实例",
         "fields": [
@@ -2218,8 +2036,8 @@ window.CATF_INSTANCES_V2 = {
           }
         ],
         "raw": {
-          "code": "G4",
-          "id": "G4-W1",
+          "code": "G2",
+          "id": "G2-W1",
           "primitive": "AES-256-GCM",
           "rounds": 7,
           "last_mc": false,
@@ -2235,8 +2053,8 @@ window.CATF_INSTANCES_V2 = {
       }
     ]
   },
-  "G5": {
-    "code": "G5",
+  "G3": {
+    "code": "G3",
     "primitive": "AES-192-GCM",
     "rounds": 7,
     "modeEn": "128-bit Zero-Padding Fix FROB + CMT (N1 = N2)",
@@ -2246,7 +2064,7 @@ window.CATF_INSTANCES_V2 = {
     "noteZh": "1 组 7 轮三块 AES-192-GCM 同 Nonce FROB + CMT 实算碰撞实例，已通过零导入 FIPS-197 + NIST SP 800-38D 复验。",
     "witnesses": [
       {
-        "id": "G5-W1",
+        "id": "G3-W1",
         "labelEn": "GCM Collision Instance",
         "labelZh": "GCM 碰撞实例",
         "fields": [
@@ -2302,8 +2120,8 @@ window.CATF_INSTANCES_V2 = {
           }
         ],
         "raw": {
-          "code": "G5",
-          "id": "G5-W1",
+          "code": "G3",
+          "id": "G3-W1",
           "primitive": "AES-192-GCM",
           "rounds": 7,
           "last_mc": false,
@@ -2319,8 +2137,8 @@ window.CATF_INSTANCES_V2 = {
       }
     ]
   },
-  "G7": {
-    "code": "G7",
+  "G5": {
+    "code": "G5",
     "primitive": "AES-128-GCM",
     "rounds": 5,
     "modeEn": "128-bit Zero-Padding Fix FROB + CMT (N1 = N2)",
@@ -2330,7 +2148,7 @@ window.CATF_INSTANCES_V2 = {
     "noteZh": "1 组 5 轮三块 AES-128-GCM 同 Nonce FROB + CMT 实算碰撞实例，已通过零导入 FIPS-197 + NIST SP 800-38D 复验。",
     "witnesses": [
       {
-        "id": "G7-W1",
+        "id": "G5-W1",
         "labelEn": "GCM Collision Instance",
         "labelZh": "GCM 碰撞实例",
         "fields": [
@@ -2386,8 +2204,8 @@ window.CATF_INSTANCES_V2 = {
           }
         ],
         "raw": {
-          "code": "G7",
-          "id": "G7-W1",
+          "code": "G5",
+          "id": "G5-W1",
           "primitive": "AES-128-GCM",
           "rounds": 5,
           "last_mc": false,

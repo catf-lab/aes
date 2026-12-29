@@ -692,85 +692,16 @@ window.CATF_AES_DATA_EN = {
       "id": "gcm",
       "navLabel": "2. AES-GCM",
       "title": "2. AES-GCM Key Commitment (NIST SP 800-38D · 128-Bit Zero-Padding Fix)",
-      "description": "Distinguishes CMT-1/3/4 (distinct nonces allowed, N1 ≠ N2) from the stronger FROB + CMT model (identical nonce, N1 = N2).",
+      "description": "Strictly tracks FROB (N₁ = N₂) key-commitment attacks under NIST SP 800-38D with the 128-bit zero-padding fix (explicit-nonce N ‖ C ‖ T, 2⁶⁴ generic bound).",
       "isAppendix": false,
       "subtables": [
         {
-          "id": "gcm-cmt",
-          "title": "2.1 CMT-1/3/4 Model (Distinct Nonces: N1 ≠ N2)",
-          "note": "Finds a two-block ciphertext and authentication-tag collision under distinct keys and distinct nonces (does not satisfy the same-nonce FROB condition).",
+          "id": "gcm-frob",
+          "title": "2.1 FROB (N₁ = N₂) Key Commitment",
+          "note": "Simultaneously breaks FROB and CMT-1/3/4 key commitment under a strictly identical nonce (N₁ = N₂).",
           "rows": [
             {
               "code": "G1",
-              "key": "AES128_7R_GCM_CMT",
-              "aesSize": "AES-128",
-              "target": "AES-128-GCM · 7/10 rounds",
-              "setting": "128-Bit Padding-Fix CMT-1/3/4 (N1 ≠ N2)",
-              "badges": [
-                {
-                  "text": "Concrete Instance",
-                  "type": "live"
-                },
-                {
-                  "text": "Distinct Nonces (N1 ≠ N2)",
-                  "type": ""
-                }
-              ],
-              "priorRef": "7/10 rounds: No prior result",
-              "priorMetrics": "",
-              "priorNote": "",
-              "oursMetrics": "T = 2^50.82, M < 4 KiB",
-              "oursNote": "Full 2-block GHASH collision found on a single A100 after 1,581.65T pairs (1.405×2^50)",
-              "deltaMain": "+4 rounds (3 → 7 rounds)",
-              "deltaSub": "+1 round over G2 (6r); stack memory < 4 KiB",
-              "isLive": true,
-              "isLadder": false,
-              "method": "Prepends a two-zero-state differential structure under free nonces and merges Round-4 key-schedule relations so that the final round satisfies deterministic zero-byte constraints, solved with a three-stage CUDA stack-based depth-first search.",
-              "assumptions": "NIST SP 800-38D 7/10-round AES-128-GCM with the 128-bit zero-padding fix (Albertini et al., USENIX Security 2022), strictly in the CMT-1/3/4 model (N1 ≠ N2 allowed, non-FROB).",
-              "verifyPlan": [],
-              "deltaTone": "live",
-              "priorSubNote": "Prior highest (3/10 rounds): Qin et al., JoC 2026 (ePrint 2024/1751) (classical T = 2^36)"
-            },
-            {
-              "code": "G2",
-              "key": "AES128_6R_GCM_CMT_LIVE",
-              "aesSize": "AES-128",
-              "target": "AES-128-GCM · 6/10 rounds",
-              "setting": "128-Bit Padding-Fix CMT-1/3/4 (N1 ≠ N2)",
-              "badges": [
-                {
-                  "text": "Concrete Instance",
-                  "type": "live"
-                },
-                {
-                  "text": "Distinct Nonces (N1 ≠ N2)",
-                  "type": ""
-                }
-              ],
-              "priorRef": "6/10 rounds: No prior result",
-              "priorMetrics": "",
-              "priorNote": "",
-              "oursMetrics": "T = 2^37.85, M = 64 MiB/core",
-              "oursNote": "Complete two-block instance found in ~587 s on 48 CPU cores",
-              "deltaMain": "+3 rounds (3 → 6 rounds)",
-              "deltaSub": "Independently verified against standard OpenSSL",
-              "isLive": true,
-              "isLadder": true,
-              "method": "Jointly linearizes nonce and key differences, combined with Round-4 key-schedule merging and ordered table-lookup MITM search to produce a 6-round two-block ciphertext and authentication-tag collision.",
-              "assumptions": "NIST SP 800-38D 6/10-round AES-128-GCM (128-bit zero-padding fix), strictly in the CMT-1/3/4 model (N1 ≠ N2).",
-              "verifyPlan": [],
-              "deltaTone": "live",
-              "priorSubNote": "Prior highest (3/10 rounds): Qin et al., JoC 2026 (ePrint 2024/1751) (classical T = 2^36)"
-            }
-          ]
-        },
-        {
-          "id": "gcm-frob",
-          "title": "2.2 Strong FROB + CMT Model (Identical Nonce: N1 = N2)",
-          "note": "Simultaneously breaks FROB and CMT-1/3/4 key commitment under a strictly identical nonce (N1 = N2).",
-          "rows": [
-            {
-              "code": "G3",
               "key": "AES256_11R_GCM_FROB",
               "aesSize": "AES-256",
               "target": "AES-256-GCM · 11/14 rounds",
@@ -781,7 +712,7 @@ window.CATF_AES_DATA_EN = {
                   "type": "theory"
                 },
                 {
-                  "text": "Same Nonce (N1 = N2)",
+                  "text": "FROB (N1 = N2)",
                   "type": "slate"
                 }
               ],
@@ -801,7 +732,7 @@ window.CATF_AES_DATA_EN = {
               "priorSubNote": "Prior highest (6/14 rounds): Qin et al., JoC 2026 (ePrint 2024/1751) (classical 2^21; quantum 8/14 rounds 2^50.2 with 2^44 qRAM)"
             },
             {
-              "code": "G4",
+              "code": "G2",
               "key": "AES256_7R_GCM_FROB_LIVE",
               "aesSize": "AES-256",
               "target": "AES-256-GCM · 7/14 rounds",
@@ -812,7 +743,7 @@ window.CATF_AES_DATA_EN = {
                   "type": "live"
                 },
                 {
-                  "text": "Same Nonce (N1 = N2)",
+                  "text": "FROB (N1 = N2)",
                   "type": "slate"
                 }
               ],
@@ -832,7 +763,7 @@ window.CATF_AES_DATA_EN = {
               "priorSubNote": "Prior highest (6/14 rounds): Qin et al., JoC 2026 (ePrint 2024/1751) (classical 2^21; 7-round quantum 2^36.7 + 2^60 qRAM)"
             },
             {
-              "code": "G5",
+              "code": "G3",
               "key": "AES192_7R_GCM_FROB_LIVE",
               "aesSize": "AES-192",
               "target": "AES-192-GCM · 7/12 rounds",
@@ -843,7 +774,7 @@ window.CATF_AES_DATA_EN = {
                   "type": "live"
                 },
                 {
-                  "text": "Same Nonce (N1 = N2)",
+                  "text": "FROB (N1 = N2)",
                   "type": "slate"
                 }
               ],
@@ -863,7 +794,7 @@ window.CATF_AES_DATA_EN = {
               "priorSubNote": "Prior highest (5/12 rounds): Qin et al., JoC 2026 (ePrint 2024/1751) (classical 2^21; quantum 6/12 rounds 2^38.7 with 2^44 qRAM)"
             },
             {
-              "code": "G6",
+              "code": "G4",
               "key": "AES128_6R_GCM_FROB",
               "aesSize": "AES-128",
               "target": "AES-128-GCM · 6/10 rounds",
@@ -874,7 +805,7 @@ window.CATF_AES_DATA_EN = {
                   "type": "theory"
                 },
                 {
-                  "text": "Same Nonce (N1 = N2)",
+                  "text": "FROB (N1 = N2)",
                   "type": "slate"
                 }
               ],
@@ -894,7 +825,7 @@ window.CATF_AES_DATA_EN = {
               "priorSubNote": "Prior highest (3/10 rounds): Qin et al., JoC 2026 (ePrint 2024/1751) (classical T = 2^36)"
             },
             {
-              "code": "G7",
+              "code": "G5",
               "key": "AES128_5R_GCM_FROB_LIVE",
               "aesSize": "AES-128",
               "target": "AES-128-GCM · 5/10 rounds",
@@ -905,7 +836,7 @@ window.CATF_AES_DATA_EN = {
                   "type": "live"
                 },
                 {
-                  "text": "Same Nonce (N1 = N2)",
+                  "text": "FROB (N1 = N2)",
                   "type": "slate"
                 }
               ],
@@ -1649,7 +1580,7 @@ window.CATF_AES_DATA_EN = {
         {
           "id": "q-0qram",
           "title": "5.1 qRAM-Free (0-qRAM) Quantum Collisions & AES-GCM Key Commitment",
-          "note": "Requires only O(1) constant-space quantum circuits without relying on qRAM; Q2–Q4 further require O(1) total classical and quantum memory (evaluated against the 2⁶⁴ constant-space / classical birthday bound, distinct from CNS 2⁵¹·² which requires 2²⁵·⁶ classical memory).",
+          "note": "Requires only O(1) constant-space quantum circuits without relying on qRAM; Q2–Q3 further require O(1) total classical and quantum memory (evaluated against the 2⁶⁴ constant-space / classical birthday bound, distinct from CNS 2⁵¹·² which requires 2²⁵·⁶ classical memory).",
           "rows": [
             {
               "code": "Q1",
@@ -1683,37 +1614,6 @@ window.CATF_AES_DATA_EN = {
             },
             {
               "code": "Q2",
-              "key": "AES256_14R_GCM_CMT_Q0",
-              "aesSize": "AES-256",
-              "target": "AES-256-GCM · 14/14 rounds (Full-Round)",
-              "setting": "128-Bit Padding-Fix CMT-1/3/4 (0-qRAM, N1 ≠ N2)",
-              "badges": [
-                {
-                  "text": "qRAM-Free (0-qRAM)",
-                  "type": "quantum"
-                },
-                {
-                  "text": "Distinct Nonces (N1 ≠ N2)",
-                  "type": ""
-                }
-              ],
-              "priorRef": "14/14 rounds: No prior result",
-              "priorMetrics": "",
-              "priorNote": "",
-              "oursMetrics": "T_Q = 2^58.18, 0-qRAM / O(1) memory",
-              "oursNote": "Full-round standard AES-256-GCM, 0-qRAM",
-              "deltaMain": "Reaches full 14/14 rounds (+6 rounds, removes qRAM)",
-              "deltaSub": "O(1) constant-space quantum circuit",
-              "isLive": false,
-              "isLadder": false,
-              "method": "qRAM-free (0-qRAM) quantum rebound attack prepending a 2-round free-nonce zero-state difference and replacing qRAM tables with a conflict-free reversible inbound circuit for full-round amplitude amplification.",
-              "assumptions": "NIST SP 800-38D full 14-round AES-256-GCM (128-bit zero-padding fix), CMT-1/3/4 model (N1 ≠ N2), qRAM-free (0-qRAM); requires O(1) total classical and quantum memory (evaluated against the 2^64 constant-space / classical birthday bound, distinct from CNS 2^51.2 requiring 2^25.6 classical memory).",
-              "verifyPlan": [],
-              "deltaTone": "theory",
-              "priorSubNote": "Prior highest (8/14 rounds): Qin et al., JoC 2026 (ePrint 2024/1751) (T_Q = 2^50.2, requires 2^44 qRAM)"
-            },
-            {
-              "code": "Q3",
               "key": "AES256_12R_GCM_FROB_Q0",
               "aesSize": "AES-256",
               "target": "AES-256-GCM · 12/14 rounds",
@@ -1724,7 +1624,7 @@ window.CATF_AES_DATA_EN = {
                   "type": "quantum"
                 },
                 {
-                  "text": "Same Nonce (N1 = N2)",
+                  "text": "FROB (N1 = N2)",
                   "type": "slate"
                 }
               ],
@@ -1744,7 +1644,7 @@ window.CATF_AES_DATA_EN = {
               "priorSubNote": "Prior highest (8/14 rounds): Qin et al., JoC 2026 (ePrint 2024/1751) (T_Q = 2^50.2, requires 2^44 qRAM)"
             },
             {
-              "code": "Q4",
+              "code": "Q3",
               "key": "AES256_9R_1BLK_Q0",
               "aesSize": "AES-256",
               "target": "AES-256 · 9/14 rounds (1-Block)",
@@ -1775,7 +1675,7 @@ window.CATF_AES_DATA_EN = {
               "priorSubNote": "Prior highest (8/14 rounds): Qin et al., JoC 2026 (ePrint 2024/1751) (T_Q = 2^50.2, requires 2^44 qRAM)"
             },
             {
-              "code": "Q5",
+              "code": "Q4",
               "key": "AES192_8R_3BLK_Q0",
               "aesSize": "AES-192",
               "target": "AES-192 · 8/12 rounds (3-Block)",
@@ -1806,7 +1706,7 @@ window.CATF_AES_DATA_EN = {
               "priorSubNote": "Prior highest (7/12 rounds): Tang et al., CRYPTO 2026 (ePrint 2026/1050) (3-Block); Qin et al., JoC 2026 (6/12-round 1-Block, 2^38.7)"
             },
             {
-              "code": "Q6",
+              "code": "Q5",
               "key": "AES128_5R_2BLK_Q0",
               "aesSize": "AES-128",
               "target": "AES-128 · 5/10 rounds (2-Block)",
